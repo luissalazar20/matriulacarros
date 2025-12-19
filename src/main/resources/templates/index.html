@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Matrículas De Carros</title>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+    <style>
+        /* Ajuste para que las imágenes del carrusel siempre se vean bien */
+        .carousel-img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+
+<nav class="bg-orange-100 w-full border-b border-orange-200">
+    <div class="max-w-screen-xl mx-auto flex items-center justify-between p-4">
+        <a th:href="@{/inicio}" class="flex items-center space-x-3">
+            <span class="text-2xl font-bold text-orange-700">Gestión Vehicular</span>
+        </a>
+        <ul class="hidden md:flex space-x-8 font-semibold text-gray-700">
+            <li><a th:href="@{/matriculas/formMatricula}" class="hover:text-orange-600 transition">Registro</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div id="default-carousel" class="relative w-full max-w-screen-xl mx-auto mt-6 px-4" data-carousel="slide">
+    <div class="relative h-56 overflow-hidden rounded-xl md:h-96">
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img src="https://i.postimg.cc/Wzddj7Hw/Imagen-de-Whats-App-2025-12-18-a-las-20-38-39-610108c7.jpg" class="carousel-img absolute block -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="Auto 1">
+        </div>
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img src="https://i.postimg.cc/4yHxjxYP/matricula1.jpg" class="carousel-img absolute block -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="Auto 2">
+        </div>
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img src="https://i.postimg.cc/XNrKnKFK/matricula2.jpg" class="carousel-img absolute block -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="Auto 3">
+        </div>
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img src="https://i.postimg.cc/jSby6G1Z/matricula3.jpg" class="carousel-img absolute block -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="Auto 3">
+        </div>
+    </div>
+
+    <button type="button" class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-prev>
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 group-hover:bg-white/50">
+            <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 6 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 1 1 5l4 4"/></svg>
+        </span>
+    </button>
+    <button type="button" class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-next>
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 group-hover:bg-white/50">
+            <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 6 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/></svg>
+        </span>
+    </button>
+</div>
+
+<div class="max-w-screen-xl mx-auto p-6 grid md:grid-cols-3 gap-8 mt-10">
+    <div class="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition p-4 text-center">
+        <img src="https://i.postimg.cc/VvJPV00M/3.jpg" class="w-full h-48 object-cover rounded-lg mb-4" alt="Servicio 1">
+        <h3 class="text-xl font-bold text-gray-800">Revisión Técnica</h3>
+        <p class="text-gray-600 mt-2 text-sm">Inspección completa de sistemas mecánicos y seguridad.</p>
+    </div>
+
+    <div class="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition p-4 text-center">
+        <img src="https://i.postimg.cc/9M8jbY0f/2.jpg" class="w-full h-48 object-cover rounded-lg mb-4" alt="Servicio 2">
+        <h3 class="text-xl font-bold text-gray-800">Matriculación Online</h3>
+        <p class="text-gray-600 mt-2 text-sm">Trámites rápidos y seguros desde la comodidad de su hogar.</p>
+    </div>
+
+    <div class="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition p-4 text-center">
+        <img src="https://i.postimg.cc/L6r2GDTq/1.jpg" class="w-full h-48 object-cover rounded-lg mb-4" alt="Servicio 3">
+        <h3 class="text-xl font-bold text-gray-800">Historial Vehicular</h3>
+        <p class="text-gray-600 mt-2 text-sm">Consulte el pasado de su vehículo con datos oficiales.</p>
+    </div>
+</div>
+
+<div class="flex flex-col md:flex-row justify-center items-center gap-4 my-16">
+    <a th:href="@{/matriculas/formMatricula}"
+       class="flex items-center justify-center w-64 px-6 py-4 text-white bg-red-600 hover:bg-red-700 focus:ring-4 focus:ring-red-300 font-bold rounded-xl text-lg transition duration-300 shadow-lg shadow-red-200">
+        <svg class="w-5 h-5 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        Registrar Matrícula
+    </a>
+
+    <a th:href="@{/matriculas}"
+       class="flex items-center justify-center w-64 px-6 py-4 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-bold rounded-xl text-lg transition duration-300 shadow-lg shadow-blue-200">
+        <svg class="w-5 h-5 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+        Ver Listado
+    </a>
+</div>
+
+<footer class="bg-white border-t border-gray-200 py-8">
+    <div class="max-w-screen-xl mx-auto text-center">
+        <p class="text-gray-500 text-sm">© 2025 Sistema de Matrículas De Carros. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+</body>
+</html>
